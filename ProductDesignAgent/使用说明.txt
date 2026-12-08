@@ -1,0 +1,9 @@
+形研 · 产品设计研究搭档
+
+启动：双击“启动形研.bat”。浏览器将打开 http://127.0.0.1:4173 。保持黑色运行窗口开启，关闭即停止应用。
+
+首次使用：点击＋建立项目；点击齿轮填写 OpenAI API Key；上传竞品图、草图、参考图或实拍；选择分析模式并描述设计决策。
+
+数据：项目记录在 data\projects.json；图片在 data\uploads\；规则在 config\system-prompt.txt。API Key 只保留在页面内存，不写入磁盘。点击分析时，本轮文字和图片会发送到 OpenAI API。
+
+API Key 在 https://platform.openai.com/api-keys 创建。ChatGPT 订阅与 API 额度分别管理。单张图片建议不超过 8 MB，一次最多 8 张。完整复制本文件夹即可迁移项目。

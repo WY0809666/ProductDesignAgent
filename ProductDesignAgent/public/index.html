@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>形研 · 产品设计研究搭档</title>
+<link rel="stylesheet" href="/styles.css">
+<script defer src="/app.js"></script>
+</head>
+<body>
+<div class="shell">
+<header class="top">
+<button class="icon mobile" id="toggleProjects" aria-label="项目列表">☰</button>
+<div class="brand"><b>形</b><div><strong>形研</strong><span>产品设计研究搭档</span></div></div>
+<div class="current"><small>当前项目</small><strong id="topName">尚未选择项目</strong></div>
+<div class="top-actions"><span class="online"><i></i>本地服务</span><button class="icon" id="exportBtn" title="导出">⇩</button><button class="icon" id="settingsBtn" title="设置">⚙</button></div>
+</header>
+<aside class="projects" id="projectsPanel">
+<div class="panel-head"><div><small>工作空间</small><h2>设计项目</h2></div><button class="icon primary" id="newProjectBtn">＋</button></div>
+<label class="search">⌕<input id="projectSearch" placeholder="搜索项目"></label>
+<div id="projectList" class="project-list"></div>
+<div class="privacy"><b>本地优先</b><p>项目、记录和图片保存在 D 盘；API Key 不写入磁盘。</p></div>
+</aside>
+<main class="workspace">
+<section class="workspace-head"><div><small id="projectMeta">等待项目</small><h1 id="projectTitle">建立你的第一个产品项目</h1><p id="projectSubtitle">保存背景后，上传竞品图、草图或参考图开始分析。</p></div><button class="secondary mobile" id="toggleContext">项目背景</button></section>
+<nav class="tabs"><button class="tab active" data-tab="analysis">分析对话</button><button class="tab" data-tab="assets">图片资料</button><button class="tab" data-tab="insights">洞察与汇报</button></nav>
+<section class="view active" id="analysisView">
+<div class="modes"><button class="mode active" data-mode="full">完整分析</button><button class="mode" data-mode="competitor">竞品对比</button><button class="mode" data-mode="sketch">草图评审</button><button class="mode" data-mode="pain">痛点提炼</button><button class="mode" data-mode="report">汇报方案</button></div>
+<div class="conversation" id="conversation">
+<div class="empty" id="emptyConversation"><div class="visual"><i></i><i></i><i></i></div><h3>从图片或设计问题开始</h3><p>结合项目背景，区分可确认事实、设计解读和待验证假设。</p><div class="starters"><button data-starter="比较这些竞品的造型语言、CMF、交互反馈和差异化机会。">竞品差异</button><button data-starter="分析这张草图的设计意图、人机风险、结构冲突，并给出深化方向。">草图深化</button><button data-starter="从已有证据中提炼用户痛点、未满足需求和设计机会。">用户痛点</button><button data-starter="整理成面向设计评审的10页汇报故事线。">汇报结构</button></div></div>
+</div>
+<div class="composer"><div class="pending" id="pendingImages"></div><div class="compose-row"><label class="attach"><input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple>＋</label><textarea id="messageInput" rows="2" placeholder="描述你想分析的问题，或直接上传图片…"></textarea><button class="send" id="sendBtn">分析 ↗</button></div><div class="compose-foot"><label class="switch"><input type="checkbox" id="webSearch"><span></span>联网调研</label><span>最多 8 张图 · Ctrl+Enter 发送</span></div></div>
+</section>
+<section class="view" id="assetsView"><div class="section-head"><div><h2>图片资料</h2><p>上传内容会按项目保存在本机。</p></div><label class="primary button">＋ 添加图片<input id="assetInput" type="file" accept="image/*" multiple></label></div><div class="assets" id="assetGrid"></div></section>
+<section class="view" id="insightsView"><div class="insight"><section><small>研究沉淀</small><h2>从证据到决策</h2><p>生成用户痛点、竞品结论、机会优先级或汇报方案，结果会保留在项目记录中。</p><div class="actions"><button data-action-mode="pain"><strong>提炼用户痛点</strong><span>证据 → 摩擦 → 需求 → 机会</span><b>→</b></button><button data-action-mode="competitor"><strong>形成竞品结论</strong><span>共性、差异、空白与借鉴边界</span><b>→</b></button><button data-action-mode="report"><strong>生成汇报故事线</strong><span>10 页设计评审结构</span><b>→</b></button></div></section><aside><small>当前决策目标</small><p id="decisionSummary">创建项目后填写本次要做出的决定。</p><small>建议流程</small><ol><li>补齐关键背景</li><li>上传证据图片</li><li>完成分析与追问</li><li>收敛机会并验证</li></ol></aside></div></section>
+</main>
+<aside class="context" id="contextPanel"><div class="panel-head"><div><small>项目记忆</small><h2>背景与约束</h2></div><span id="saveState">未选择项目</span></div><form id="contextForm">
+<label>项目名称<input name="name" placeholder="例如：校园便携净水器"></label>
+<div class="pair"><label>产品类型<input name="category" placeholder="产品类别"></label><label>当前阶段<select name="stage"><option value="">请选择</option><option>探索研究</option><option>概念设计</option><option>方案深化</option><option>验证测试</option><option>设计汇报</option></select></label></div>
+<label>目标用户<textarea name="users" rows="2" placeholder="谁会使用？"></textarea></label>
+<label>关键场景<textarea name="scenarios" rows="2" placeholder="何时、何地、完成什么任务？"></textarea></label>
+<label>设计主题与关键词<textarea name="theme" rows="2" placeholder="轻量、可信、年轻化、克制…"></textarea></label>
+<label>希望避免<textarea name="avoid" rows="2" placeholder="不希望出现的风格或体验"></textarea></label>
+<label>约束条件<textarea name="constraints" rows="3" placeholder="成本、尺寸、工艺、法规、时间…"></textarea></label>
+<label>本次决策目标<textarea name="decisionGoal" rows="2" placeholder="这次分析要帮助你决定什么？"></textarea></label>
+<label>成功标准<textarea name="success" rows="2" placeholder="怎样算成功？"></textarea></label>
+</form></aside>
+</div>
+<dialog id="projectDialog"><form method="dialog" id="projectForm"><div class="dialog-head"><div><small>新建项目</small><h2>建立项目背景</h2></div><button value="cancel" class="icon">×</button></div><p>先填写最关键的信息，其余可以稍后补充。</p><label>项目名称<input name="name" required placeholder="我的产品项目"></label><label>产品类型<input name="category" placeholder="智能硬件 / 家居 / 数字产品"></label><label>当前阶段<select name="stage"><option>探索研究</option><option>概念设计</option><option>方案深化</option><option>验证测试</option><option>设计汇报</option></select></label><label>设计主题<textarea name="theme" rows="2"></textarea></label><label>本次要做的决定<textarea name="decisionGoal" rows="2"></textarea></label><div class="dialog-actions"><button value="cancel" class="secondary">取消</button><button type="submit" class="primary button">创建项目</button></div></form></dialog>
+<dialog id="settingsDialog"><form method="dialog" id="settingsForm"><div class="dialog-head"><div><small>模型连接</small><h2>API 设置</h2></div><button value="cancel" class="icon">×</button></div><div class="security"><b>密钥只保留在当前页面内存</b><span>刷新或关闭页面后需要重新填写，不会写入 D 盘。</span></div><label>OpenAI API Key<div class="secret"><input id="apiKey" type="password" autocomplete="off" placeholder="sk-…"><button type="button" id="toggleKey">显示</button></div></label><label>模型<input id="modelName" value="gpt-6.2-astra"></label><p>需要 OpenAI API 密钥和可用额度。ChatGPT 订阅与 API 额度分别管理。</p><div class="dialog-actions"><button value="cancel" class="secondary">取消</button><button type="submit" class="primary button">保存到本次会话</button></div></form></dialog>
+<div class="toast" id="toast"></div>
+</body>
+</html>
